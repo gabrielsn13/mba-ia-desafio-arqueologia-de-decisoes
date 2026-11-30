@@ -1,0 +1,55 @@
+@startuml
+!include <C4/C4_Component>
+
+title Horalis — C3: componentes da aplicação Laravel
+
+Container_Ext(nginx, "Nginx", "Nginx 1.27", "Entrada HTTP.")
+ContainerDb(postgres, "PostgreSQL", "PostgreSQL 16", "Persistência.")
+ContainerDb(redis, "Redis", "Redis 7", "Fila, cache e sessão.")
+Container(s3, "S3", "Armazenamento de objetos", "Anexos.")
+System_Ext(whatsapp, "WhatsApp Cloud API", "Canal principal.")
+System_Ext(twilio, "Twilio", "Canal de fallback.")
+System_Ext(sentry, "Sentry", "Observabilidade.")
+
+Container_Boundary(app, "Aplicação Laravel / PHP-FPM") {
+  Component(panel, "Painel Blade", "Controllers + views", "Autenticação, agenda, pacientes, anexos e lista de espera.")
+  Component(api, "API REST v1", "Controllers + resources", "Horários e agendamentos para o app.")
+  Component(auth, "Autenticação", "Laravel session + Sanctum", "Sessões da equipe e tokens opacos do paciente.")
+  Component(tenancy, "Isolamento de tenant", "Middleware + TenantContext + TenantScope", "Identifica a clínica e adiciona o filtro tenant_id.")
+  Component(agenda, "Disponibilidade", "Serviço de domínio", "Calcula horários, bloqueios, ocupação e conflito.")
+  Component(models, "Models e persistência", "Eloquent", "Aplica agregados, relacionamentos e criptografia de campos.")
+  Component(anexos, "Armazenamento de anexos", "Serviço de aplicação", "Grava no S3 e gera URL temporária.")
+  Component(lembretes, "Orquestração de lembretes", "Command + Job + canais", "Seleciona, enfileira e envia por fallback.")
+  Component(observability, "Observabilidade", "Log + Sentry", "Expõe health check e reporta falhas.")
+}
+
+Rel(nginx, panel, "Encaminha requisições web", "FastCGI / HTTP")
+Rel(nginx, api, "Encaminha requisições da API", "FastCGI / JSON")
+Rel(panel, auth, "Autentica equipe")
+Rel(api, auth, "Autentica paciente", "Sanctum")
+Rel(panel, tenancy, "Define tenant")
+Rel(api, tenancy, "Define tenant")
+Rel(panel, agenda, "Consulta e reserva horários")
+Rel(api, agenda, "Consulta e cria agendamentos")
+Rel(panel, models, "Consulta e grava")
+Rel(api, models, "Consulta e grava")
+Rel(agenda, models, "Consulta agenda e disponibilidade")
+Rel(tenancy, models, "Aplica TenantScope")
+Rel(panel, anexos, "Faz upload/download")
+Rel(anexos, models, "Grava metadados")
+Rel(anexos, s3, "Grava e gera URL", "HTTPS / S3")
+Rel(models, postgres, "Persiste dados", "SQL / PostgreSQL")
+Rel(auth, redis, "Armazena sessão do painel", "Redis")
+Rel(auth, postgres, "Consulta usuários e tokens", "SQL / PostgreSQL")
+Rel(lembretes, redis, "Despacha/consome jobs", "Redis")
+Rel(lembretes, models, "Atualiza agendamentos")
+Rel(lembretes, whatsapp, "Envia WhatsApp", "HTTPS")
+Rel(lembretes, twilio, "Envia fallback SMS", "HTTPS")
+Rel(panel, observability, "Reporta eventos")
+Rel(api, observability, "Reporta eventos")
+Rel(lembretes, observability, "Reporta falhas")
+Rel(observability, sentry, "Exporta erros e traces", "HTTPS")
+
+LAYOUT_WITH_LEGEND()
+@enduml
+
