@@ -1,0 +1,39 @@
+@startuml
+!include <C4/C4_Container>
+
+title Horalis — C2: containers atuais
+
+Person(equipe, "Recepção / profissional", "Opera o painel.")
+System_Ext(appPaciente, "App do paciente", "Cliente mobile.")
+System_Ext(whatsapp, "WhatsApp Cloud API", "Canal principal.")
+System_Ext(twilio, "Twilio", "Canal de fallback.")
+System_Ext(sentry, "Sentry", "Observabilidade.")
+
+System_Boundary(horalis, "Horalis") {
+  Container(nginx, "Reverse proxy", "Nginx 1.27", "Serve arquivos públicos e encaminha PHP.")
+  Container(app, "Aplicação", "PHP 8.2, Laravel 10, PHP-FPM", "Painel Blade, API REST e regras de negócio.")
+  Container(worker, "Worker", "PHP 8.2, Laravel Queue", "Processa a fila de notificações.")
+  Container(scheduler, "Scheduler", "PHP 8.2, Laravel Scheduler", "Enfileira lembretes a cada dez minutos.")
+  ContainerDb(postgres, "Banco principal", "PostgreSQL 16", "Tenants, usuários, agenda, pacientes, tokens e jobs falhos.")
+  ContainerDb(redis, "Redis", "Redis 7", "Fila, cache, locks e sessões.")
+  Container(s3, "Armazenamento de objetos", "S3 / s3mock no ambiente local", "Anexos privados.")
+}
+
+Rel(equipe, nginx, "Acessa painel", "HTTPS")
+Rel(appPaciente, nginx, "Chama a API", "HTTPS / JSON")
+Rel(nginx, app, "Encaminha PHP", "FastCGI / 9000")
+Rel(app, postgres, "Lê e grava", "SQL / PostgreSQL / 5432")
+Rel(app, redis, "Lê sessão, cache e despacha jobs", "Redis / 6379")
+Rel(app, s3, "Grava anexos e cria URL temporária", "HTTPS / S3")
+Rel(scheduler, app, "Invoca comandos Laravel no mesmo artefato", "Processo PHP")
+Rel(scheduler, redis, "Despacha jobs", "Redis / 6379")
+Rel(worker, redis, "Consome jobs", "Redis / 6379")
+Rel(worker, postgres, "Atualiza agendamentos", "SQL / PostgreSQL / 5432")
+Rel(worker, whatsapp, "Envia lembrete", "HTTPS")
+Rel(worker, twilio, "Envia fallback", "HTTPS")
+Rel(app, sentry, "Reporta erros e traces", "HTTPS / Sentry SDK")
+Rel(worker, sentry, "Reporta falhas", "HTTPS / Sentry SDK")
+
+LAYOUT_WITH_LEGEND()
+@enduml
+
