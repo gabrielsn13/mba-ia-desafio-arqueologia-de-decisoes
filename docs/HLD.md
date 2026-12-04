@@ -37,7 +37,7 @@ O `docker-compose.yml` do HEAD materializa sete containers: Nginx, aplicação, 
 | WhatsApp Cloud API | Canal principal de lembrete | `app/Lembretes/Canais/WhatsAppCloud.php` |
 | Twilio | SMS de fallback | `app/Lembretes/Canais/SmsTwilio.php` |
 
-Decisões correntes relevantes: fila assíncrona ([ADR-003](adrs/ADR-003-lembretes-assincronos-com-redis.md)), canais substituíveis ([ADR-004](adrs/ADR-004-canais-de-lembrete-substituiveis.md)), SMS com Twilio ([ADR-005](adrs/ADR-005-sms-via-twilio.md)), S3 ([ADR-009](adrs/ADR-009-anexos-em-s3-com-url-temporaria.md)), sessões em Redis ([ADR-010](adrs/ADR-010-sessoes-no-redis.md)) e WhatsApp com fallback ([ADR-014](adrs/ADR-014-whatsapp-com-fallback-para-sms.md)).
+Decisões correntes relevantes: fila assíncrona ([ADR-003](adrs/ADR-003-lembretes-assincronos-com-redis.md)), canais substituíveis ([ADR-004](adrs/ADR-004-canais-de-lembrete-substituiveis.md)), SMS com Twilio ([ADR-005](adrs/ADR-005-sms-via-twilio.md)), S3 ([ADR-009](adrs/ADR-009-anexos-em-s3-com-url-temporaria.md)), sessões em Redis ([ADR-010](adrs/ADR-010-sessoes-no-redis.md)) e WhatsApp com fallback ([ADR-013](adrs/ADR-013-whatsapp-com-fallback-para-sms.md)).
 
 ## Fluxo de requisição
 
@@ -153,6 +153,6 @@ Prefixo `/api/v1`:
 6. **Integração externa em cascata.** Meta e Twilio estão no caminho do worker; o fallback reduz indisponibilidade, mas não elimina filas paradas durante falhas prolongadas.
 7. **S3 como dependência de upload/download.** Toda nova instância precisa de credenciais, endpoint e permissões corretos.
 8. **Evidência incompleta de produção.** O HEAD confirma os containers locais e as integrações, mas não contém IaC, balanceador, topologia AWS atual, backup ou runbooks.
-9. **Busca sem motor externo.** O POC de Meilisearch foi rejeitado; a busca segue no PostgreSQL, cujo plano de crescimento não está documentado.
+9. **Busca sem motor externo.** O POC de Meilisearch foi revertido (ver candidatos descartados no [índice de ADRs](adrs/README.md)); a busca segue no PostgreSQL, cujo plano de crescimento não está documentado.
 10. **Concorrência e tempo.** O serviço usa `lockForUpdate` para criação, mas a disponibilidade geral depende de relógio e timezone do tenant e de configurações consistentes.
 
