@@ -6,7 +6,7 @@ relations:
   - "amends [ADR-005](ADR-005-sms-via-twilio.md)"
 ---
 
-# ADR-014: WhatsApp principal com fallback para SMS
+# ADR-013: WhatsApp principal com fallback para SMS
 
 ## Contexto e problema
 

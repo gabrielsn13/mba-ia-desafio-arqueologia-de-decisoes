@@ -2,7 +2,7 @@
 status: Accepted
 date: 2020-03-10
 relations:
-  - "amended by [ADR-014](ADR-014-whatsapp-com-fallback-para-sms.md)"
+  - "amended by [ADR-013](ADR-013-whatsapp-com-fallback-para-sms.md)"
 ---
 
 # ADR-004: Canais de lembrete substituíveis

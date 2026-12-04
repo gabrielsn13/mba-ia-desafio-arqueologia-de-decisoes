@@ -70,7 +70,7 @@ A IA inicialmente aceitou a frase posterior de 2023 no Slack, que relacionava a 
 
 ### Incluir o POC de Meilisearch no C4 atual
 
-O candidato surgiu porque os commits de introdução eram visíveis no histórico. Os três commits de reversão e o Slack de 2023-06-06 provaram que ele não existia no HEAD. O resultado virou uma ADR `Rejected`; Meilisearch aparece somente como risco/limitação do HLD, não como container.
+O candidato surgiu porque os commits de introdução eram visíveis no histórico. Os três commits de reversão e o Slack de 2023-06-06 provaram que ele não existia no HEAD. A IA sugeriu registrar o POC como ADR `Rejected`; isso foi corrigido após o feedback do professor, porque um experimento revertido não passa nos 3 Es (estrutural, evidente e estável). Ele agora consta na lista de candidatos descartados do índice, e Meilisearch aparece somente como risco/limitação do HLD, não como container.
 
 ## Limites
 

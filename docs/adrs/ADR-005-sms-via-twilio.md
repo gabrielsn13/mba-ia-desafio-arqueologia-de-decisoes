@@ -3,7 +3,7 @@ status: Accepted
 date: 2020-03-10
 relations:
   - "depends on [ADR-004](ADR-004-canais-de-lembrete-substituiveis.md)"
-  - "amended by [ADR-014](ADR-014-whatsapp-com-fallback-para-sms.md)"
+  - "amended by [ADR-013](ADR-013-whatsapp-com-fallback-para-sms.md)"
 ---
 
 # ADR-005: SMS via Twilio

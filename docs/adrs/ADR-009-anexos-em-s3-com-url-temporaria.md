@@ -14,7 +14,8 @@ Ao ativar uma segunda instância da aplicação, uploads feitos em uma instânci
 ## Opções consideradas
 
 - **Armazenar anexos em S3 compatível.** Escolhido para remover a afinidade entre arquivo e instância e para aplicar políticas do bucket.
-- **Sincronizar discos locais das instâncias.** Não aparece como alternativa considerada nas fontes.
+- **Armazenar anexos em S3 compatível.** Escolhido para remover a afinidade entre arquivo e instância e para aplicar políticas do bucket.
+- **Alternativas ao S3 (por exemplo, sincronizar discos locais ou usar armazenamento compartilhado).** Needs Input: as fontes não registram quais alternativas foram avaliadas; falta saber se houve comparação com outras opções além de manter uma única instância.
 - **Manter somente uma instância.** Funcionava como paliativo, mas impedia continuar com a aplicação atrás do balanceador.
 
 ## Decisão
