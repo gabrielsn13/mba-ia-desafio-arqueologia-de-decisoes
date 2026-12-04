@@ -12,7 +12,7 @@ Em junho de 2021, o sistema deixou a VPS única. O código passou a considerar p
 
 ## Opções consideradas
 
-- **Manter a VPS única.** O sistema vinha devida execução em uma VPS, mas ela foi desativada durante a migração.
+- **Manter a VPS única.** O sistema rodava em uma VPS, mas ela foi desativada durante a migração.
 - **Infraestrutura gerenciada na AWS, atrás de balanceador.** Implementada e confirmada em produção.
 - **Needs Input:** as fontes disponíveis não preservam a comparação de alternativas, custos, provedores ou critério formal que motivou essa migração.
 
